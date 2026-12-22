@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/compliance-framework/plugin-gitlab-repositories-policies/compare/v0.1.2...v0.1.3) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** bump opa to v1.23.0 ([#14](https://github.com/compliance-framework/plugin-gitlab-repositories-policies/issues/14)) ([03b32de](https://github.com/compliance-framework/plugin-gitlab-repositories-policies/commit/03b32de53c405a55fa9e465e103204679bee6324))
+
 ## [0.1.2](https://github.com/compliance-framework/plugin-gitlab-repositories-policies/compare/v0.1.1...v0.1.2) (2026-12-02)
 
 
