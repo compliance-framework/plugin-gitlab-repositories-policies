@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.3](https://github.com/compliance-framework/plugin-gitlab-repositories-policies/compare/v0.1.2...v0.1.3) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** bump opa to v1.23.0 ([#14](https://github.com/compliance-framework/plugin-gitlab-repositories-policies/issues/14)) ([03b32de](https://github.com/compliance-framework/plugin-gitlab-repositories-policies/commit/03b32de53c405a55fa9e465e103204679bee6324))
+* skip projects whose pipelines could not be read, and test with the plugin ([#17](https://github.com/compliance-framework/plugin-gitlab-repositories-policies/issues/17)) ([81cc778](https://github.com/compliance-framework/plugin-gitlab-repositories-policies/commit/81cc77826891a6bef72816c028d5f78f2cb8340e))
+
 ## [0.1.2](https://github.com/compliance-framework/plugin-gitlab-repositories-policies/compare/v0.1.1...v0.1.2) (2026-12-02)
 
 
