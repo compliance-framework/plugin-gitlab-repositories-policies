@@ -63,6 +63,11 @@ risk_templates := [
 	},
 ]
 
+# The plugin names here what it could not read, and that is not the same as a repository without pipelines.
+skip_reason := "The last pipeline run could not be read, for example because the token may not read pipelines, so its age is unknown" if {
+	"last_pipeline_run" in input.unreadable
+}
+
 violation[{"id": "pipeline_run_too_old", "remarks": sprintf("Last pipeline run is too old (older than %d days)", [max_age_days])}] if {
 	pipeline_present
 	pipeline_too_old
@@ -76,6 +81,7 @@ violation[{"remarks": "Last pipeline run is present but has no valid updated_at 
 }
 
 violation[{"id": "no_pipeline_run", "remarks": "No pipeline runs found for this repository."}] if {
+	not skip_reason
 	not pipeline_present
 }
 

@@ -1,0 +1,20 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gl_repo_pipeline_recency-fail
+  description: The last pipeline ran 100 days ago
+extends: baseline
+state:
+  pipeline:
+    - key: example-group/app/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+      merge: { created_at: { $ago: 2401h }, updated_at: { $ago: 2400h } }
+    - key: example-group/app/cccccccccccccccccccccccccccccccccccccc-1
+      merge: { created_at: { $ago: 2401h }, updated_at: { $ago: 2400h } }
+    - key: example-group/app/cccccccccccccccccccccccccccccccccccccc-2
+      merge: { created_at: { $ago: 2401h }, updated_at: { $ago: 2400h } }
+check:
+  id: gl_repo_pipeline_recency
+  outcome: fail
+  subject:
+    repository: app
+    group: example-group

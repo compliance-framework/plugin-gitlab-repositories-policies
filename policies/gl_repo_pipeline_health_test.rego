@@ -115,3 +115,20 @@ test_description_defaults_to_zero_counts_when_pipeline_runs_null if {
 	desc := policy.description with input as {"pipeline_runs": null}
 	contains(desc, "[0/0 pipelines failed]")
 }
+
+test_skips_when_the_pipelines_could_not_be_read if {
+	inp := {"pipeline_runs": null, "unreadable": ["pipeline_runs"]}
+	policy.skip_reason with input as inp
+	count(policy.violation) == 0 with input as inp
+}
+
+test_does_not_skip_for_other_unreadable_data if {
+	inp := {"pipeline_runs": [{"status": "failed"}], "unreadable": ["push_rules"]}
+	not policy.skip_reason with input as inp
+	count(policy.violation) == 1 with input as inp
+}
+
+test_does_not_skip_when_all_was_read if {
+	not policy.skip_reason with input as {"pipeline_runs": [], "unreadable": null}
+	not policy.skip_reason with input as {"pipeline_runs": []}
+}

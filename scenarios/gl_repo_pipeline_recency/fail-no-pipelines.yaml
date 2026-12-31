@@ -1,0 +1,13 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gl_repo_pipeline_recency-fail-no-pipelines
+  description: No pipeline ever ran
+extends: baseline
+state: {}
+check:
+  id: gl_repo_pipeline_recency
+  outcome: fail
+  subject:
+    repository: library-1
+    group: example-group
