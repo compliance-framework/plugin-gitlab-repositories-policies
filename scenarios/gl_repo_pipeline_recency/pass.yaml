@@ -1,0 +1,13 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gl_repo_pipeline_recency-pass
+  description: The last pipeline ran a day ago
+extends: baseline
+state: {}
+check:
+  id: gl_repo_pipeline_recency
+  outcome: pass
+  subject:
+    repository: app
+    group: example-group

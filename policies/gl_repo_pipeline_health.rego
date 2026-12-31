@@ -52,7 +52,13 @@ risk_templates := [{
 	},
 }]
 
+# The plugin names here what it could not read, and no runs is then not the same as none in the window.
+skip_reason := "The pipelines could not be read, for example because the token may not read them, so their failure rate is unknown" if {
+	"pipeline_runs" in input.unreadable
+}
+
 violation[{"id": "excessive_pipeline_failures", "remarks": sprintf("Pipeline failure rate is too high: %d/%d pipelines failed (max allowed: <%.0f%%)", [failed, total, mul(max_failure_rate, 100)])}] if {
+	not skip_reason
 	total > 0
 	failed / total >= max_failure_rate
 }

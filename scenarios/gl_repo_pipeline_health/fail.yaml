@@ -1,0 +1,27 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gl_repo_pipeline_health-fail
+  description: Three of six pipelines of the last 90 days failed, which is as many as the limit
+extends: baseline
+state:
+  pipeline:
+    - parent: example-group/app
+      repeat: 3
+      object:
+        id: { $id: "run-of-app-{{n}}" }
+        iid: { $id: "run-iid-{{n}}" }
+        project_id: 201
+        sha: "0000000000000000000000000000000000000-{{n}}"
+        ref: main
+        status: failed
+        source: push
+        created_at: { $ago: 48h }
+        updated_at: { $ago: 48h }
+        web_url: https://gitlab.com/example-group/app/-/pipelines
+check:
+  id: gl_repo_pipeline_health
+  outcome: fail
+  subject:
+    repository: app
+    group: example-group

@@ -1,0 +1,25 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gl_repo_pipeline_recency-unreadable
+  description: The last pipeline ran 100 days ago, and GitLab refuses to give it
+extends: baseline
+state:
+  pipeline:
+    - key: example-group/app/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+      merge: { created_at: { $ago: 2401h }, updated_at: { $ago: 2400h } }
+    - key: example-group/app/cccccccccccccccccccccccccccccccccccccc-1
+      merge: { created_at: { $ago: 2401h }, updated_at: { $ago: 2400h } }
+    - key: example-group/app/cccccccccccccccccccccccccccccccccccccc-2
+      merge: { created_at: { $ago: 2401h }, updated_at: { $ago: 2400h } }
+faults:
+  # Only the call for the latest one is refused. The other policy then has an outcome, and its evidence shows for which project
+  # this one skipped.
+  - { kind: status, op: getApiV4ProjectsIdPipelines, status: 403, where: { id: 201, per_page: 1 } }
+check:
+  id: gl_repo_pipeline_recency
+  outcome: skip
+  agent: fails
+  subject:
+    repository: app
+    group: example-group

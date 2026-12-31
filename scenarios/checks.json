@@ -1,0 +1,38 @@
+{
+  "apiVersion": "harness.ccf.dev/v1alpha1",
+  "kind": "PolicyChecks",
+  "plugin": "plugin-gitlab-repositories",
+  "repo": "plugin-gitlab-repositories-policies",
+  "subjects": [
+    {
+      "type": "repository",
+      "identityLabels": [
+        "repository",
+        "group"
+      ],
+      "labels": [
+        "provider",
+        "type"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "gl_repo_pipeline_health",
+      "package": "compliance_framework.pipeline_health",
+      "subject": "repository",
+      "violations": [
+        "excessive_pipeline_failures"
+      ]
+    },
+    {
+      "id": "gl_repo_pipeline_recency",
+      "package": "compliance_framework.pipeline_recency",
+      "subject": "repository",
+      "violations": [
+        "no_pipeline_run",
+        "pipeline_run_too_old"
+      ]
+    }
+  ]
+}

@@ -65,3 +65,20 @@ test_invalid_pipeline_timestamp_violation_has_no_id if {
 	v.remarks == "Last pipeline run is present but has no valid updated_at timestamp."
 	not v.id
 }
+
+test_skips_when_the_last_pipeline_could_not_be_read if {
+	inp := {"last_pipeline_run": null, "unreadable": ["last_pipeline_run"]}
+	policy.skip_reason with input as inp
+	count(policy.violation) == 0 with input as inp
+}
+
+test_does_not_skip_for_other_unreadable_data if {
+	inp := {"last_pipeline_run": null, "unreadable": ["push_rules"]}
+	not policy.skip_reason with input as inp
+	count(policy.violation) == 1 with input as inp
+}
+
+test_does_not_skip_when_all_was_read if {
+	not policy.skip_reason with input as {"last_pipeline_run": null, "unreadable": null}
+	not policy.skip_reason with input as {"last_pipeline_run": null}
+}
